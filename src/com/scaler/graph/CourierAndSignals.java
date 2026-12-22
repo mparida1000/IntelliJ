@@ -1,9 +1,6 @@
 package com.scaler.graph;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.PriorityQueue;
+import java.util.*;
 
 /*
  * Problem Description (Hard)
@@ -71,6 +68,7 @@ public class CourierAndSignals {
 		best[0][0] = 0;
 
 		PriorityQueue<State> pq = new PriorityQueue<>((x, y) -> Long.compare(x.time, y.time));
+		//PriorityQueue<State> pq = new PriorityQueue<>(Comparator.comparingLong(state -> state.time)); works too
 		pq.offer(new State(0, 0, 0));
 
 		while (!pq.isEmpty()) {

@@ -5,6 +5,17 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+/*
+ * Problem: Given a Boggle board and a set of valid words, find all words
+ * that can be formed by traversing adjacent cells horizontally, vertically,
+ * or diagonally. A board cell may be used at most once in a single word.
+ */
+/*
+ * TC: O(L + R * C * 8^K)
+ * SC: O(L + R * C + K)
+ * L is the total length of the valid words, R x C is the board size,
+ * and K is the maximum word length.
+ */
 public class BoggleSolver {
     private char[][] board;
     private Set<String > foundWords;
@@ -68,6 +79,30 @@ public class BoggleSolver {
             node.isWord = true;
         }
         return root;
+    }
+
+    public static void main(String[] args) {
+        char[][] board = {
+            {'M', 'S', 'E', 'F'},
+            {'R', 'A', 'T', 'D'},
+            {'L', 'O', 'N', 'S'},
+            {'K', 'A', 'F', 'B'}
+        };
+
+        Set<String> validWords = new HashSet<>();
+        validWords.add("ANT");
+        validWords.add("ANS");
+        validWords.add("AND");
+        validWords.add("ANDI");
+        validWords.add("ANVIL");
+        validWords.add("ALKAF");
+        validWords.add("NAM");
+
+        BoggleSolver solver = new BoggleSolver(board, validWords);
+        System.out.println("All possible words on the Boggle board:");
+        for (String word : solver.findAllWords()) {
+            System.out.println(word);
+        }
     }
 }
 
