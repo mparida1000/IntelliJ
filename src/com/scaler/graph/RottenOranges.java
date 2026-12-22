@@ -12,6 +12,14 @@ Return the minimum number of minutes that must elapse until no cell has a fresh 
 If this is impossible, return -1 instead.
 
 Note: Your solution will run on multiple test cases. If you are using global variables, make sure to clear them.
+ *
+ * Time Complexity: O(N * M)
+ *   - The initial scan visits every cell once.
+ *   - Each cell enters the queue at most once and checks 4 neighbours.
+ *
+ * Space Complexity: O(N * M)
+ *   - In the worst case the queue holds all the cells (e.g. all oranges are rotten at the start).
+ *   - The matrix A is modified in place, so no separate visited array is needed.
  */
 import java.util.LinkedList;
 import java.util.Queue;

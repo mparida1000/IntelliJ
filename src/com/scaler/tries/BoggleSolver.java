@@ -1,8 +1,19 @@
 package com.scaler.tries;
 /*
-The time complexity for building the Trie is O(L), where L is the total length
-of all valid words. The time complexity for DFS on each cell remains O
-(MN). Therefore, the overall time complexity of the code is O(L + MN)
+ * M x N = board size, L = total length of all valid words,
+ * K = length of the longest word (path length is also capped at M*N).
+ *
+ * Time Complexity: O(L + M*N * 8 * 7^(K-1) * K)
+ *   - Building the Trie: O(L)
+ *   - DFS from each of the M*N cells: 8 choices for the first step, then at most 7
+ *     (the previous cell is already visited), up to depth K.
+ *   - The extra factor K is for copying the String in "currentWord += c".
+ *
+ * Space Complexity: O(L + M*N + K^2)
+ *   - Trie: O(L)
+ *   - visited array: O(M*N)
+ *   - Recursion stack: O(K), plus O(K^2) for the Strings held along that path
+ *   - Found words (output): O(L)
  */
 import java.util.*;
 
