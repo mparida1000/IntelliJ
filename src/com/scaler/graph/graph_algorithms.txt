@@ -1,0 +1,64 @@
+GRAPH ALGORITHMS IN THIS FOLDER
+===============================
+
+WHAT EACH ALGORITHM IS
+----------------------
+BFS              Visit level by level using a queue. Shortest path when every step costs the same.
+Multi-source BFS BFS that starts from many nodes at once. "Nearest X" or "spreading" problems.
+DFS              Go as deep as possible, then backtrack. Reachability, components, cycles.
+Topological sort Order a directed graph so every edge points forward. Kahn's = BFS on indegree 0.
+Bipartite check  Colour with 2 colours; neighbours with the same colour means not bipartite.
+Dijkstra         Shortest path with non-negative weights, using a min-heap.
+Bellman-Ford     Relax all edges repeatedly. K rounds = paths with at most K edges.
+Prim's           Minimum spanning tree: keep adding the cheapest edge to an unvisited node.
+Union-Find       Group connected nodes (disjoint sets).
+
+
+FILES BY ALGORITHM
+------------------
+BFS
+  PathInDirectedGraph            Is there a path from node 1 to node A
+  HW_CloneGraph                  Copy an undirected graph
+  HW_ValidPath                   Reach (x,y) on a grid while avoiding circles (8 directions)
+  SnakesAndLadders               Minimum dice throws to reach the last cell
+  NumbeOfIslands                 Count islands (8 directions)
+  UnreachableNodes               Count node pairs in different components
+  ShortestDistanceInMaze         Rolling ball; BFS with distance relaxation
+
+Multi-source BFS
+  RottenOranges                  Minutes until all oranges rot
+  DistanceOfNearestCell          Distance to the nearest 1 for every cell
+  CaptureRegionsOnBoard          Start from border 'O's; flip all the others
+
+DFS
+  HW_BlackShape                  Count connected groups of 'X'
+  HW_FirstDepthFirstSearch       Is town B reachable from town C
+  CycleInDirectedGraph           Cycle detection with backtracking
+
+Topological sort (Kahn's)
+  TopologicalSort                Smallest ordering (min-heap instead of queue)
+  CycleInGraphBFSKahn            Cycle exists if not all nodes get processed
+  AlienDictionary                Derive the letter order from sorted words
+
+Bipartite check (BFS colouring)
+  CheckBipartiteGraph            Is the graph bipartite
+  ConstructRoads                 Maximum extra roads while staying bipartite
+
+Dijkstra
+  Dijsktra                       Shortest distance from a source to all nodes
+  ShortestDistanceBetween2Nodes  Shortest distance from C to D
+  ContestFaultyNodes             Shortest time from 1 to C, skipping faulty nodes
+
+Bellman-Ford
+  CheapestFlightsWithKStops      Cheapest flight with at most K stops
+
+Prim's (minimum spanning tree)
+  CommutableIslands              Minimum cost to connect all islands
+  ConstructionCost               Minimum cost to reach every node from node 1
+
+Union-Find
+  Batches                        Count friend groups with strength >= D
+
+Other
+  WordBreak                      Dynamic programming (has an unused DFS method)
+  PossibilityOfFinishing         Not solved yet (returns 0); topological sort would solve it
